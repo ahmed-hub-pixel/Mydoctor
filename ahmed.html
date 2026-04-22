@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طبيبي بلس - Tabibi Plus | دليلك الصحي الذكي</title>
+
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css for smooth transitions -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --accent-color: #00d2ff;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --text-dark: #2d3436;
+            --text-light: #636e72;
+            --bg-soft: #f8faff;
+            --white: #ffffff;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-soft);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ================= CUSTOM SCROLLBAR ================= */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #764ba2; border-radius: 10px; }
+
+        /* ================= NAVIGATION ================= */
+        header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            height: 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: #764ba2;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin: 0;
+        }
+
+        .nav-links li {
+            padding: 8px 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links li:hover {
+            color: #764ba2;
+            background: rgba(118, 75, 162, 0.05);
+        }
+
+        .nav-links li.active-nav {
+            background: var(--primary-gradient);
+            color: var(--white) !important;
+        }
+
+        .nav-auth-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-login-nav {
+            border: 2px solid #764ba2;
+            color: #764ba2;
+            background: transparent;
+        }
+
+        .btn-reg-nav {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #764ba2;
+        }
+
+        /* ================= WELCOME WIDGET ================= */
+        #userWidget {
+            display: none;
+            align-items: center;
+            gap: 12px;
+            background: #f0f2f5;
+            padding: 5px 15px;
+            border-radius: 50px;
+            border: 1px solid #ddd;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .logout-link {
+            color: var(--danger-color);
+            font-size: 0.85rem;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        main { margin-top: 80px; min-height: calc(100vh - 160px); }
+        .page { display: none; animation: fadeIn 0.5s ease; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero-banner {
+            height: 400px;
+            background: linear-gradient(rgba(118, 75, 162, 0.8), rgba(102, 126, 234, 0.8)), 
+                        url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+
+        .hero-content h1 { font-size: 3rem; font-weight: 900; margin: 0; }
+        .hero-content p { font-size: 1.2rem; opacity: 0.9; }
+
+        /* ================= DASHBOARD CARDS ================= */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.03);
+            cursor: pointer;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .stat-card i {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            display: block;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ================= DOCTORS SECTION ================= */
+        .doctor-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .doc-image {
+            width: 100%;
+            height: 200px;
+            background: #eef1f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #764ba2;
+            font-size: 4rem;
+        }
+
+        .doc-info {
+            padding: 20px;
+        }
+
+        .doc-name {
+            font-weight: 800;
+            color: var(--text-dark);
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+
+        .doc-spec {
+            color: #764ba2;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .doc-rating {
+            color: #f1c40f;
+            margin-bottom: 15px;
+        }
+
+        .book-btn {
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 10px;
+            font-family: 'Cairo';
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .book-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ================= AUTH FORMS ================= */
+        .auth-container {
+            max-width: 450px;
+            margin: 60px auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            text-align: center;
+            color: #764ba2;
+            font-weight: 900;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border-radius: 15px;
+            border: 1.5px solid #eee;
+            background: #f9f9f9;
+            font-family: 'Cairo';
+            transition: var(--transition);
+        }
+
+        .form-group input:focus {
+            border-color: #764ba2;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1);
+        }
+
+        .form-group i {
+            position: absolute;
+            right: 18px;
+            top: 42px;
+            color: #764ba2;
+            font-size: 1.1rem;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 15px;
+            background: var(--primary-gradient);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Cairo';
+            box-shadow: 0 10px 20px rgba(118, 75, 162, 0.2);
+            transition: var(--transition);
+        }
+
+        .main-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 25px rgba(118, 75, 162, 0.3);
+        }
+
+        /* ================= LISTS (Diseases & Tips) ================= */
+        .info-card {
+            background: white;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow);
+            border-right: 6px solid #764ba2;
+            transition: var(--transition);
+        }
+
+        .info-card:hover { transform: translateX(-10px); }
+
+        .info-icon {
+            width: 60px;
+            height: 60px;
+            background: #f0f2f5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #764ba2;
+        }
+
+        /* ================= FOOTER ================= */
+        footer {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 40px 20px; text-align: center; margin-top: 60px;
+        }
+
+        .footer-logo { font-size: 1.5rem; font-weight: 900; margin-bottom: 10px; display: block; }
+        .footer-copy { opacity: 0.6; font-size: 0.9rem; }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 80px);
+                background: white;
+                flex-direction: column;
+                padding: 40px 20px;
+                box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+                transition: 0.4s;
+            }
+            .nav-links.show { right: 0; }
+            .nav-links li { width: 100%; text-align: right; font-size: 1.2rem; }
+            .nav-auth-btns { flex-direction: column; width: 100%; margin-top: 20px; }
+            .hero-content h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a class="logo" onclick="goToPage('home')">
+            <i class="fas fa-hand-holding-medical"></i>
+            <span>طبيبي بلس</span>
+        </a>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+
+        <ul class="nav-links" id="navMenu">
+            <li id="nav-home" onclick="goToPage('home')" class="active-nav">
+                <i class="fas fa-home"></i> الرئيسية
+            </li>
+            <li id="nav-doctors" onclick="goToPage('doctors')">
+                <i class="fas fa-user-md"></i> الأطباء
+            </li>
+            <li id="nav-diseases" onclick="goToPage('diseases')">
+                <i class="fas fa-briefcase-medical"></i> الأمراض
+            </li>
+            <li id="nav-tips" onclick="goToPage('tips')">
+                <i class="fas fa-lightbulb"></i> نصائح
+            </li>
+            
+            <div class="nav-auth-btns" id="authNavGroup">
+                <li id="nav-login" class="btn-login-nav" onclick="goToPage('login')">دخول</li>
+                <li id="nav-register" class="btn-reg-nav" onclick="goToPage('register')">سجل</li>
+            </div>
+
+            <div id="userWidget">
+                <div class="user-avatar"><i class="fas fa-user"></i></div>
+                <div style="display: flex; flex-direction: column;">
+                    <strong id="userNameDisplay" style="font-size: 0.9rem; color: #764ba2;"></strong>
+                    <span class="logout-link" onclick="logout()">خروج</span>
+                </div>
+            </div>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- PAGE: HOME -->
+    <section id="page-home" class="page active">
+        <div class="hero-banner">
+            <div class="hero-content animate__animated animate__fadeInUp">
+                <h1>رعايتكم.. غايتنا الأسمى</h1>
+                <p>منصة طبيبي بلس توفر لك المعلومات الطبية الموثوقة بلمسة واحدة</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="stat-card" onclick="goToPage('doctors')">
+                <i class="fas fa-user-md"></i>
+                <h3>نخبة الأطباء</h3>
+                <p>تواصل مع أفضل الأطباء في كافة التخصصات الطبية بكفاءة عالية.</p>
+            </div>
+            <div class="stat-card" onclick="goToPage('diseases')">
+                <i class="fas fa-virus-slash"></i>
+                <h3>دليل الأمراض</h3>
+                <p>تعرف على الأعراض، الأسباب، وطرق الوقاية لأكثر من 100 حالة مرضية.</p>
+            </div>
+            <div class="stat-card" onclick="goToPage('tips')">
+                <i class="fas fa-apple-alt"></i>
+                <h3>نمط حياة صحي</h3>
+                <p>مجموعة مختارة من النصائح اليومية لتعزيز مناعتك وحيويتك.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: DOCTORS -->
+    <section id="page-doctors" class="page">
+        <div class="container" style="max-width: 1200px; margin: 40px auto; padding: 0 20px;">
+            <h2 class="form-title">أطباء "طبيبي بلس"</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 40px;">نخبة من الكفاءات الطبية المختارة بعناية</p>
+            
+            <div class="dashboard-grid">
+                <!-- Doc 1 -->
+                <div class="doctor-card animate__animated animate__fadeInUp">
+                    <div class="doc-image"><i class="fas fa-user-md"></i></div>
+                    <div class="doc-info">
+                        <h4 class="doc-name">د. أحمد محمود</h4>
+                        <span class="doc-spec">استشاري أمراض الباطنة والقلب</span>
+                        <div class="doc-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <button class="book-btn" onclick="showToast('سيتم تفعيل الحجز قريباً', 'success')">حجز موعد</button>
+                    </div>
+                </div>
+
+                <!-- Doc 2 -->
+                <div class="doctor-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+                    <div class="doc-image" style="background: #e1f5fe;"><i class="fas fa-user-doctor" style="color: #03a9f4;"></i></div>
+                    <div class="doc-info">
+                        <h4 class="doc-name">د. سارة المنصور</h4>
+                        <span class="doc-spec">أخصائية طب الأطفال وحديثي الولادة</span>
+                        <div class="doc-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <button class="book-btn" onclick="showToast('سيتم تفعيل الحجز قريباً', 'success')">حجز موعد</button>
+                    </div>
+                </div>
+
+                <!-- Doc 3 -->
+                <div class="doctor-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="doc-image" style="background: #f1f8e9;"><i class="fas fa-user-nurse" style="color: #4caf50;"></i></div>
+                    <div class="doc-info">
+                        <h4 class="doc-name">د. علي حسن</h4>
+                        <span class="doc-spec">استشاري جراحة العظام والمفاصل</span>
+                        <div class="doc-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <button class="book-btn" onclick="showToast('سيتم تفعيل الحجز قريباً', 'success')">حجز موعد</button>
+                    </div>
+                </div>
+
+                <!-- Doc 4 -->
+                <div class="doctor-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                    <div class="doc-image" style="background: #fff3e0;"><i class="fas fa-stethoscope" style="color: #ff9800;"></i></div>
+                    <div class="doc-info">
+                        <h4 class="doc-name">د. ليلى فوزي</h4>
+                        <span class="doc-spec">أخصائية الأمراض الجلدية والتجميل</span>
+                        <div class="doc-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <button class="book-btn" onclick="showToast('سيتم تفعيل الحجز قريباً', 'success')">حجز موعد</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: LOGIN -->
+    <section id="page-login" class="page">
+        <div class="auth-container animate__animated animate__zoomIn">
+            <h2 class="form-title">تسجيل الدخول</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>اسم المستخدم</label>
+                    <i class="fas fa-user-circle"></i>
+                    <input type="text" id="loginName" placeholder="أدخل اسمك المسجل" required>
+                </div>
+                <button type="submit" class="main-btn">دخول للمنصة</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; font-size: 0.9rem;">
+                ليس لديك حساب؟ <a href="#" onclick="goToPage('register')" style="color: #764ba2; font-weight: bold;">اضغط هنا للتسجيل</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- PAGE: REGISTER -->
+    <section id="page-register" class="page">
+        <div class="auth-container animate__animated animate__zoomIn">
+            <h2 class="form-title">إنشاء حساب جديد</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <i class="fas fa-id-card"></i>
+                    <input type="text" id="regName" placeholder="مثال: محمد أحمد" required>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <i class="fas fa-phone-alt"></i>
+                    <input type="tel" id="regPhone" placeholder="01xxxxxxxxx" required>
+                </div>
+                <button type="submit" class="main-btn">تأكيد التسجيل</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- PAGE: DISEASES -->
+    <section id="page-diseases" class="page">
+        <div class="container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+            <h2 class="form-title">موسوعة الأمراض الشائعة</h2>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-thermometer-half"></i></div>
+                <div>
+                    <h3 style="margin:0 0 5px 0">الإنفلونزا الموسمية</h3>
+                    <p style="color: var(--text-light); margin:0">العلاج: الراحة التامة، شرب السوائل الدافئة، واستشارة الطبيب عند ارتفاع الحرارة المستمر.</p>
+                </div>
+            </div>
+            <div class="info-card">
+                <div class="info-icon"><i class="fas fa-head-side-virus"></i></div>
+                <div>
+                    <h3 style="margin:0 0 5px 0">الصداع النصفي</h3>
+                    <p style="color: var(--text-light); margin:0">الوقاية: تجنب الإضاءة القوية، تنظيم ساعات النوم، والابتعاد عن مسببات التوتر.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE: TIPS -->
+    <section id="page-tips" class="page">
+        <div class="container" style="max-width: 900px; margin: 40px auto; padding: 0 20px;">
+            <h2 class="form-title">نصائح طبية</h2>
+            <div class="info-card" style="border-right-color: var(--success-color);">
+                <div class="info-icon" style="color: var(--success-color);"><i class="fas fa-tint"></i></div>
+                <div>
+                    <h3 style="margin:0 0 5px 0">إكسير الحياة</h3>
+                    <p style="color: var(--text-light); margin:0">شرب 8 أكواب من الماء يومياً يحسن وظائف الكلى وينظف البشرة ويزيد التركيز.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <span class="footer-logo">طبيبي بلس <i class="fas fa-plus-circle"></i></span>
+    <p>هذا الموقع مصمم كنموذج متكامل</p>
+    <div class="footer-copy">حقوق النشر © 2026 جميع الحقوق محفوظة</div>
+</footer>
+
+<script>
+    function goToPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        const target = document.getElementById('page-' + pageId);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('.nav-links li').forEach(li => li.classList.remove('active-nav'));
+        const activeLi = document.getElementById('nav-' + pageId);
+        if (activeLi) activeLi.classList.add('active-nav');
+        document.getElementById("navMenu").classList.remove("show");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMenu() {
+        document.getElementById("navMenu").classList.toggle("show");
+    }
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const phone = document.getElementById('regPhone').value;
+        if (name.length < 3) {
+            showToast("يرجى إدخال اسم صحيح", "error");
+            return;
+        }
+        localStorage.setItem("tabibi_user", name);
+        showToast("تم إنشاء الحساب بنجاح! مرحباً بك يا " + name, "success");
+        updateAuthUI();
+        setTimeout(() => goToPage('home'), 1500);
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const name = document.getElementById('loginName').value;
+        const savedName = localStorage.getItem("tabibi_user");
+        if (name === savedName) {
+            showToast("أهلاً بعودتك يا " + name, "success");
+            updateAuthUI();
+            setTimeout(() => goToPage('home'), 1500);
+        } else {
+            showToast("عذراً، هذا الاسم غير مسجل لدينا", "error");
+        }
+    }
+
+    function updateAuthUI() {
+        const user = localStorage.getItem("tabibi_user");
+        const authGroup = document.getElementById('authNavGroup');
+        const userWidget = document.getElementById('userWidget');
+        const display = document.getElementById('userNameDisplay');
+        if (user) {
+            authGroup.style.display = "none";
+            userWidget.style.display = "flex";
+            display.innerText = user;
+        } else {
+            authGroup.style.display = "flex";
+            userWidget.style.display = "none";
+        }
+    }
+
+    function logout() {
+        if(confirm("هل أنت متأكد من تسجيل الخروج؟")) {
+            localStorage.removeItem("tabibi_user");
+            location.reload();
+        }
+    }
+
+    function showToast(msg, type) {
+        const toast = document.createElement('div');
+        toast.innerText = msg;
+        toast.className = 'animate__animated animate__fadeInUp';
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.padding = '12px 30px';
+        toast.style.borderRadius = '50px';
+        toast.style.color = 'white';
+        toast.style.zIndex = '9999';
+        toast.style.fontFamily = 'Cairo';
+        toast.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+        toast.style.background = type === 'success' ? '#2ecc71' : '#e74c3c';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.className = 'animate__animated animate__fadeOutDown';
+            setTimeout(() => toast.remove(), 500);
+        }, 3000);
+    }
+
+    window.onload = function() {
+        updateAuthUI();
+    };
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 1. HTML: أضف هذا الجزء قبل نهاية وسم main -->
+<div id="chat-wrapper">
+    <!-- الفقاعة العائمة مع أيقونة الطبيب -->
+    <div id="chat-bubble" onclick="toggleChat()" title="استشر طبيبي بلس">
+        <i class="fas fa-comment-medical"></i>
+        <div class="notification-badge">1</div>
+    </div>
+
+    <div id="chat-window" class="animate__animated">
+        <div id="chat-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="bot-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <strong>المساعد الذكي</strong>
+                    <small style="display: block; font-size: 0.7rem; opacity: 0.8;">متصل الآن</small>
+                </div>
+            </div>
+            <i class="fas fa-times" onclick="toggleChat()" style="cursor: pointer;"></i>
+        </div>
+        <div id="chat-messages">
+            <div class="msg bot">أهلاً بك في طبيبي بلس! أنا مساعدك الطبي الذكي. كيف يمكنني مساعدتك اليوم؟</div>
+        </div>
+        <div id="chat-input-area">
+            <input type="text" id="user-msg" placeholder="اكتب استفسارك هنا..." onkeypress="checkEnter(event)">
+            <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+
+<!-- 2. CSS: أضف هذا الجزء داخل وسم style -->
+<style>
+    #chat-wrapper { 
+        position: fixed; 
+        bottom: 30px; 
+        left: 30px; 
+        z-index: 9999; 
+        font-family: 'Cairo', sans-serif; 
+    }
+    
+    #chat-bubble {
+        background: var(--primary-gradient);
+        color: white;
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 10px 25px rgba(118, 75, 162, 0.4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        position: relative;
+    }
+
+    .notification-badge {
+        position: absolute;
+        top: -2px;
+        right: -2px;
+        background: #ff4757;
+        color: white;
+        font-size: 0.7rem;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid white;
+    }
+
+    #chat-bubble:hover { 
+        transform: scale(1.1) rotate(5deg); 
+    }
+
+    #chat-window {
+        width: 350px;
+        height: 500px;
+        background: white;
+        position: absolute;
+        bottom: 85px;
+        left: 0;
+        border-radius: 25px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    #chat-header {
+        background: var(--primary-gradient);
+        color: white;
+        padding: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .bot-avatar {
+        width: 40px;
+        height: 40px;
+        background: rgba(255,255,255,0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+    }
+
+    #chat-messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        background: #f0f4f8;
+    }
+
+    .msg {
+        max-width: 85%;
+        padding: 12px 16px;
+        border-radius: 18px;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .msg.bot {
+        background: white;
+        color: var(--text-dark);
+        align-self: flex-start;
+        border-bottom-right-radius: 4px;
+    }
+
+    .msg.user {
+        background: #764ba2;
+        color: white;
+        align-self: flex-end;
+        border-bottom-left-radius: 4px;
+    }
+
+    #chat-input-area {
+        padding: 15px;
+        display: flex;
+        gap: 10px;
+        border-top: 1px solid #eee;
+        background: white;
+    }
+
+    #chat-input-area input {
+        flex: 1;
+        border: 1.5px solid #eee;
+        padding: 10px 15px;
+        border-radius: 12px;
+        font-family: 'Cairo';
+        background: #f9f9f9;
+        transition: 0.3s;
+    }
+
+    #chat-input-area input:focus {
+        border-color: #764ba2;
+        background: white;
+    }
+
+    #chat-input-area button {
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s;
+    }
+
+    #chat-input-area button:hover {
+        transform: rotate(-10deg);
+        opacity: 0.9;
+    }
+
+    @media (max-width: 480px) {
+        #chat-window { width: 320px; height: 450px; left: -10px; }
+    }
+</style>
+
+<!-- 3. JS: أضف هذا الجزء داخل وسم script -->
+<script>
+    function toggleChat() {
+        const win = document.getElementById('chat-window');
+        const badge = document.querySelector('.notification-badge');
+        
+        if (win.style.display === 'flex') {
+            win.classList.remove('animate__fadeInUp');
+            win.classList.add('animate__fadeOutDown');
+            setTimeout(() => win.style.display = 'none', 500);
+        } else {
+            win.style.display = 'flex';
+            win.classList.remove('animate__fadeOutDown');
+            win.classList.add('animate__fadeInUp');
+            if(badge) badge.style.display = 'none'; // إخفاء الإشعار عند الفتح
+        }
+    }
+
+    function checkEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+    function sendMessage() {
+        const input = document.getElementById('user-msg');
+        const text = input.value.trim();
+        if (!text) return;
+
+        appendMessage(text, 'user');
+        input.value = '';
+
+        // رد آلي محاكي
+        setTimeout(() => {
+            let response = "شكراً لتواصلك. أنا هنا لمساعدتك في الحصول على معلومات أولية. هل تود البحث عن تخصص طبي معين؟";
+            
+            const lowerText = text.toLowerCase();
+            if (lowerText.includes("مرحبا") || lowerText.includes("اهلا")) {
+                response = "أهلاً بك في طبيبي بلس! كيف حال صحتك اليوم؟";
+            } else if (lowerText.includes("حرارة") || lowerText.includes("سخونية")) {
+                response = "إذا كانت الحرارة مرتفعة، يُفضل استخدام كمادات باردة واستشارة دكتور باطنة فوراً.";
+            } else if (lowerText.includes("حجز") || lowerText.includes("دكتور")) {
+                response = "يمكنك الضغط على زر 'حجز موعد' في قسم الأطباء للتواصل مع المختص.";
+            }
+            
+            appendMessage(response, 'bot');
+        }, 1000);
+    }
+
+    function appendMessage(text, side) {
+        const container = document.getElementById('chat-messages');
+        const div = document.createElement('div');
+        div.className = `msg ${side} animate__animated animate__fadeIn`;
+        div.innerText = text;
+        container.appendChild(div);
+        container.scrollTop = container.scrollHeight;
+    }
+</script>
+
+</body>
+</html>
